@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Message For You 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap');
+
+:root {
+  --pink: #ff8fb3;
+  --dark: #a83263;
+  --light: #fff0f5;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffe5ee, #fff5f8, #ffd4e3);
+  color: #71334d;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.heart {
+  position: fixed;
+  color: #ff8fb3;
+  opacity: .25;
+  pointer-events: none;
+  animation: float 7s infinite ease-in-out;
+  z-index: 0;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-30px) rotate(15deg); }
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  max-width: 600px;
+  background: rgba(255,255,255,.85);
+  border: 1px solid rgba(255,143,179,.4);
+  border-radius: 25px;
+  padding: 30px 25px;
+  box-shadow: 0 15px 45px rgba(168,50,99,.12);
+  animation: appear .7s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--dark);
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: #a56a83;
+  margin-bottom: 25px;
+}
+
+.progress {
+  height: 7px;
+  background: #ffe0eb;
+  border-radius: 20px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff8fb3, #d94d85);
+  transition: .4s;
+}
+
+.question-number {
+  color: #d94d85;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.question {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.options {
+  display: grid;
+  gap: 11px;
+}
+
+.option {
+  border: 1px solid #ffd0e0;
+  background: #fff8fb;
+  padding: 13px 15px;
+  border-radius: 13px;
+  text-align: left;
+  font-family: inherit;
+  color: #71334d;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.option:hover {
+  background: #ffe5ee;
+  transform: translateX(4px);
+}
+
+.option.selected {
+  background: #ffd4e3;
+  border-color: #e56c98;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+button {
+  font-family: inherit;
+}
+
+.main-btn {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 14px;
+  margin-top: 23px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #ff8fb3, #d94d85);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(217,77,133,.2);
+}
+
+.main-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.message {
+  line-height: 2;
+  font-size: 14px;
+  min-height: 170px;
+  white-space: pre-line;
+  color: #75445a;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 16px;
+  background: #d94d85;
+  animation: blink .7s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin: 22px 0;
+}
+
+.photos img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 17px;
+  border: 3px solid white;
+  box-shadow: 0 5px 15px rgba(168,50,99,.15);
+}
+
+.final-text {
+  text-align: center;
+  line-height: 1.9;
+  font-size: 14px;
+  margin: 15px 0;
+}
+
+.answers {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.answer-btn {
+  padding: 13px;
+  border-radius: 25px;
+  border: 1px solid #ff9cbd;
+  background: #fff0f5;
+  color: #a83263;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.answer-btn:hover {
+  background: #ffd4e3;
+  transform: scale(1.02);
+}
+
+.result {
+  text-align: center;
+  color: #a83263;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  font-size: 10px;
+  color: #bd8299;
+  margin-top: 25px;
+}
+
+@media(max-width: 420px) {
+  .page { padding: 25px 18px; }
+  h1 { font-size: 26px; }
+  .photos img { height: 160px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart" style="top:10%;left:8%;font-size:35px;">♥</div>
+<div class="heart" style="top:70%;left:85%;font-size:45px;">♥</div>
+<div class="heart" style="top:45%;left:90%;font-size:25px;">♥</div>
+<div class="heart" style="top:85%;left:12%;font-size:30px;">♥</div>
+
+<audio id="music" src="lagu.mp3" loop></audio>
+
+<div class="container">
+
+  <!-- HALAMAN 1: KUIS -->
+  <section class="page active" id="page1">
+    <h1>Little Quiz 🌷</h1>
+    <p class="subtitle">
+      Sebelum melanjutkan, jawab 5 pertanyaan umum berikut!
+    </p>
+
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="question-number" id="questionNumber"></div>
+    <div class="question" id="questionText"></div>
+    <div class="options" id="options"></div>
+
+    <button class="main-btn" id="nextBtn" disabled>
+      Pertanyaan berikutnya
+    </button>
+
+    <div class="result" id="quizResult"></div>
+    <footer>Made with a little pink feeling ♡</footer>
+  </section>
+
+  <!-- HALAMAN 2: PESAN -->
+  <section class="page" id="page2">
+    <h1>Something to Tell You 💌</h1>
+    <p class="subtitle">Ada sedikit pesan yang ingin kusampaikan...</p>
+
+    <div class="message" id="typedMessage"></div>
+
+    <button class="main-btn" onclick="showPage(3)">
+      Lanjutkan ♡
+    </button>
+
+    <footer>One little message, just for you.</footer>
+  </section>
+
+  <!-- HALAMAN 3: FOTO DAN PERTANYAAN -->
+  <section class="page" id="page3">
+    <h1>A Little Memory 💗</h1>
+    <p class="subtitle">Some moments are worth remembering.</p>
+
+    <div class="photos">
+      <img src="foto1.jpg" alt="Foto pertama">
+      <img src="foto2.jpg" alt="Foto kedua">
+    </div>
+
+    <div class="final-text">
+      Terima kasih sudah meluangkan waktu untuk membuka halaman kecil ini. Dari sebuah permintaan tolong untuk melakukan foto bisa jadi hubungan sebesar ini
+      <br><br>
+      Aku ingin bertanya sesuatu kepadamu...
+      <br>
+      <strong>Maukah kau menjadi seseorang yang begitu spesial dalam hidupku, maukah kau menjadi pacarku?</strong>
+    </div>
+
+    <div class="answers">
+      <button class="answer-btn" onclick="answer('Aku mau banget💗')">
+        Aku mau 💗
+      </button>
+
+      <button class="answer-btn" onclick="answer('Aku mau 🤭')">
+        aku mau 🤭
+      </button>
+
+      <button class="answer-btn" onclick="answer('aku mau 🥰')">
+        aku mau 🥰
+      </button>
+    </div>
+
+    <div class="result" id="finalResult"></div>
+
+    <footer>Thank you for being part of this little story ♡</footer>
+  </section>
+
+</div>
+
+<script>
+/* =========================
+   DATA KUIS UMUM
+========================= */
+
+const quiz = [
+  {
+    q: "Planet terbesar dalam tata surya adalah?",
+    a: ["Bumi", "Jupiter", "Saturnus", "Neptunus"],
+    correct: 1
+  },
+  {
+    q: "Apa ibu kota negara Jepang?",
+    a: ["Seoul", "Beijing", "Tokyo", "Bangkok"],
+    correct: 2
+  },
+  {
+    q: "Apa nama unsur kimia dengan simbol Au?",
+    a: ["Perak", "Emas", "Tembaga", "Besi"],
+    correct: 1
+  },
+  {
+    q: "Hewan mamalia terbesar di dunia adalah?",
+    a: ["Gajah Afrika", "Hiu paus", "Paus biru", "Jerapah"],
+    correct: 2
+  },
+  {
+    q: "Siapa ilmuwan yang terkenal dengan teori relativitas?",
+    a: ["Isaac Newton", "Galileo Galilei", "Nikola Tesla", "Albert Einstein"],
+    correct: 3
+  }
+];
+
+let current = 0;
+let answers = new Array(quiz.length).fill(null);
+let score = 0;
+
+const questionNumber = document.getElementById("questionNumber");
+const questionText = document.getElementById("questionText");
+const optionsBox = document.getElementById("options");
+const nextBtn = document.getElementById("nextBtn");
+const progressBar = document.getElementById("progressBar");
+
+/* =========================
+   TAMPILKAN PERTANYAAN
+========================= */
+
+function renderQuiz() {
+  const item = quiz[current];
+
+  questionNumber.textContent =
+    `PERTANYAAN ${current + 1} DARI ${quiz.length}`;
+
+  questionText.textContent = item.q;
+
+  progressBar.style.width =
+    `${(current / quiz.length) * 100}%`;
+
+  optionsBox.innerHTML = "";
+
+  item.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+
+    button.className = "option";
+    button.textContent = answer;
+
+    if (answers[current] === index) {
+      button.classList.add("selected");
+    }
+
+    button.onclick = () => {
+      answers[current] = index;
+
+      document.querySelectorAll(".option").forEach(option => {
+        option.classList.remove("selected");
+      });
+
+      button.classList.add("selected");
+      nextBtn.disabled = false;
+    };
+
+    optionsBox.appendChild(button);
+  });
+
+  nextBtn.disabled = answers[current] === null;
+
+  nextBtn.textContent =
+    current === quiz.length - 1
+      ? "Selesaikan kuis 💗"
+      : "Pertanyaan berikutnya";
+}
+
+renderQuiz();
+
+/* =========================
+   PINDAH PERTANYAAN
+========================= */
+
+nextBtn.addEventListener("click", () => {
+  if (answers[current] === null) return;
+
+  if (current < quiz.length - 1) {
+    current++;
+    renderQuiz();
+  } else {
+    calculateScore();
+    showPage(2);
+    startMusic();
+    startTyping();
+  }
+});
+
+/* =========================
+   HITUNG NILAI
+========================= */
+
+function calculateScore() {
+  score = 0;
+
+  quiz.forEach((item, index) => {
+    if (answers[index] === item.correct) {
+      score++;
+    }
+  });
+
+  document.getElementById("quizResult").textContent =
+    `Nilai kuismu: ${score} / ${quiz.length}`;
+}
+
+/* =========================
+   PINDAH HALAMAN
+========================= */
+
+function showPage(number) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page" + number)
+    .classList.add("active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =========================
+   MUSIK
+========================= */
+
+function startMusic() {
+  const music = document.getElementById("music");
+
+  music.volume = 0.5;
+
+  music.play().catch(() => {
+    console.log("Musik perlu diputar melalui interaksi pengguna.");
+  });
+}
+
+/* =========================
+   ANIMASI MENGETIK
+========================= */
+
+const message =
+`Hai, ada sesuatu yang ingin kusampaikan.
+
+Mungkin ini sedikit berbeda dari percakapan kita biasanya, tetapi aku ingin mencoba menyampaikan sesuatu dengan jujur.
+
+Aku senang bisa mengenalmu. Hal-hal sederhana seperti percakapan kecil, candaan, dan momen bersama ternyata bisa menjadi sesuatu yang berarti.
+
+Aku tidak tahu bagaimana kamu akan menanggapi pesan ini, dan aku juga tidak ingin membuatmu merasa terbebani.
+
+Aku hanya ingin kamu tahu bahwa ada seseorang yang menghargai kehadiranmu.
+
+Terima kasih sudah membaca sampai sini. ♡`;
+
+let typingStarted = false;
+
+function startTyping() {
+  if (typingStarted) return;
+
+  typingStarted = true;
+
+  const target = document.getElementById("typedMessage");
+  let index = 0;
+
+  function type() {
+    if (index < message.length) {
+      target.textContent += message.charAt(index);
+      index++;
+
+      setTimeout(type, 35);
+    }
+  }
+
+  type();
+}
+
+/* =========================
+   JAWABAN TERAKHIR
+========================= */
+
+function answer(choice) {
+  document.getElementById("finalResult").textContent =
+    "Jawabanmu: " + choice +
+    " Terima kasih sudah menjawab dengan jujur. 💗";
+
+  document.querySelectorAll(".answer-btn").forEach(button => {
+    button.disabled = true;
+    button.style.opacity = "0.65";
+  });
+}
+</script>
+
+</body>
+</html>
